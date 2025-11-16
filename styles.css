@@ -67,6 +67,7 @@ a:link,
   font-weight: 300;
   font-size: 80px;
   margin-bottom: 30px;
+  animation: moveToLeft 2s ease-in-out;
 }
 .wrapper h1 span {
   text-transform: uppercase;
@@ -78,6 +79,7 @@ a:link,
   font-weight: 300;
   color: #eee;
   margin-bottom: 40px;
+  animation: moveToRight 2s ease-in-out;
 }
 
 .btn {
@@ -97,13 +99,44 @@ a:link,
   transition: all 700ms ease;
   background: #eee;
   color: #444;
+  animation: animatedBtn 1s 1.5s backwards;
 }
 .btn-subscribe {
   background: transparent;
   color: #eee;
+  animation: animatedBtn 1s 2s backwards;
 }
 .btn-explore:hover {
   border: 1px solid #fff;
   background: none;
   color: white;
+}
+
+@keyframes moveToLeft {
+  0% {
+    transform: translateX(180px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes moveToRight {
+  0% {
+    transform: translateX(-180px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes animatedBtn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }
